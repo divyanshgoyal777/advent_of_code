@@ -20,17 +20,14 @@ describe("Day 1 Part 1", () => {
 });
 
 describe("Day 1 Part 2", () => {
-  it("Should get [2] for 14", () => {
-    assert.deepStrictEqual(getAllFuel(14), [2]);
+  it("Should get 2 for 14", () => {
+    assert.deepStrictEqual(getAllFuel(14), 2);
   });
-  it("Should get [654, 216, 70, 21, 5]  for 1969", () => {
-    assert.deepStrictEqual(getAllFuel(1969), [654, 216, 70, 21, 5]);
+  it("Should get 966  for 1969", () => {
+    assert.deepStrictEqual(getAllFuel(1969), 966);
   });
-  it("Should get [33583, 11192, 3728, 1240, 411, 135, 43, 12, 2] for 100756", () => {
-    assert.deepStrictEqual(
-      getAllFuel(100756),
-      [33583, 11192, 3728, 1240, 411, 135, 43, 12, 2],
-    );
+  it("Should get 50346 for 100756", () => {
+    assert.deepStrictEqual(getAllFuel(100756), 50346);
   });
 });
 
