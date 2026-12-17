@@ -1,15 +1,15 @@
-const { input } = require("./input");
+const { program } = require("./input");
 const { executeMachine } = require("./part1");
 
 const getMatch = (min, max, target) => {
   for (let i = min; i <= max; i++) {
     for (let j = min; j <= max; j++) {
-      const newInput = [...input];
+      const newProgram = [...program];
 
-      newInput[1] = i;
-      newInput[2] = j;
+      newProgram[1] = i;
+      newProgram[2] = j;
 
-      const output = executeMachine(newInput);
+      const output = executeMachine(newProgram);
 
       if (output[0] === target) {
         return { i, j };

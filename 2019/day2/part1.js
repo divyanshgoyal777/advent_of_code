@@ -1,31 +1,31 @@
-const { input } = require("./input");
+const { testCase } = require("./input");
 
 const machine = {
-  input: [...input],
+  program: [...testCase],
   index: 0,
   isHalt: false,
 };
 
 const getAddresses = (machine) =>
-  machine.input.slice(machine.index + 1, machine.index + 4);
+  machine.program.slice(machine.index + 1, machine.index + 4);
 
 const add = (machine) => {
   const [firstAddress, secondAddress, resultAddress] = getAddresses(machine);
-  machine.input[resultAddress] =
-    machine.input[firstAddress] + machine.input[secondAddress];
+  machine.program[resultAddress] =
+    machine.program[firstAddress] + machine.program[secondAddress];
   machine.index += 4;
 };
 
 const multiply = (machine) => {
   const [firstAddress, secondAddress, resultAddress] = getAddresses(machine);
-  machine.input[resultAddress] =
-    machine.input[firstAddress] * machine.input[secondAddress];
+  machine.program[resultAddress] =
+    machine.program[firstAddress] * machine.program[secondAddress];
   machine.index += 4;
 };
 
 const execute = (machine) => {
   while (!machine.isHalt) {
-    switch (machine.input[machine.index]) {
+    switch (machine.program[machine.index]) {
       case 1:
         add(machine);
         break;
@@ -36,16 +36,16 @@ const execute = (machine) => {
         machine.isHalt = true;
         break;
       default:
-        return machine.input;
+        return machine.program;
     }
   }
 
-  return machine.input;
+  return machine.program;
 };
 
-const executeMachine = (input) => {
-  const newInput = [...input];
-  const machine = { input: newInput, index: 0, isHalt: false };
+const executeMachine = (program) => {
+  const newProgram = [...program];
+  const machine = { program: newProgram, index: 0, isHalt: false };
   return execute(machine);
 };
 
